@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceTell - AI Face Reading</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="neural-network">
+                    <div class="node"></div>
+                    <div class="node"></div>
+                    <div class="node"></div>
+                    <div class="node"></div>
+                    <div class="connection"></div>
+                    <div class="connection"></div>
+                    <div class="connection"></div>
+                </div>
+                <h2>Analyzing your facial features...</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p class="loading-text">Mapping neural pathways</p>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="content">
+                <div class="hero-section">
+                    <div class="logo-container">
+                        <div class="face-outline">
+                            <div class="neural-overlay"></div>
+                        </div>
+                        <h1><span class="face-text">Face</span><span class="tell-text">Tell</span></h1>
+                    </div>
+                    <p class="tagline">Discover your personality through AI-powered face reading</p>
+                    <p class="subtitle">Upload a clear photo and let our neural networks reveal your unique traits</p>
+                </div>
+                
+                <div class="upload-section">
+                    <div class="upload-container">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-camera"></i>
+                            <h3>Upload Your Photo</h3>
+                            <p>Choose a clear, front-facing photo for best results</p>
+                            <button class="upload-btn" onclick="document.getElementById('file-input').click()">
+                                <i class="fas fa-upload"></i>
+                                Select Photo
+                            </button>
+                        </div>
+                        <div class="preview-container" id="preview-container" style="display: none;">
+                            <img id="preview-image" alt="Preview">
+                            <div class="preview-overlay">
+                                <button class="change-photo-btn" onclick="document.getElementById('file-input').click()">
+                                    Change Photo
+                                </button>
+                                <button class="analyze-btn" onclick="analyzePhoto()">
+                                    <i class="fas fa-brain"></i>
+                                    Analyze Face
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-robot"></i>
+                        <h4>AI-Powered</h4>
+                        <p>Advanced neural networks analyze facial geometry</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Private & Secure</h4>
+                        <p>Your photos are processed locally and never stored</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-magic"></i>
+                        <h4>For Entertainment</h4>
+                        <p>Fun insights based on traditional face reading</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="content">
+                <div class="results-header">
+                    <h2>Your Personality Profile</h2>
+                    <div class="photo-display">
+                        <img id="analyzed-photo" alt="Your photo">
+                        <div class="face-points" id="face-points"></div>
+                    </div>
+                </div>
+
+                <div class="personality-cards" id="personality-cards">
+                    <!-- Personality traits will be populated here -->
+                </div>
+
+                <div class="detailed-analysis" id="detailed-analysis">
+                    <!-- Detailed analysis will be populated here -->
+                </div>
+
+                <div class="action-buttons">
+                    <button class="secondary-btn" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        Try Another Photo
+                    </button>
+                    <button class="primary-btn" onclick="shareResults()">
+                        <i class="fas fa-share"></i>
+                        Share Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1620248437/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248437/drawing_utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
